@@ -104,26 +104,33 @@ export default function TaskCard({ task, isDragOverlay = false }) {
             <button
               className={styles.subtaskToggle}
               onClick={() => setShowSubtasks(v => !v)}
+              title={showSubtasks ? 'Hide breakdown' : 'Show breakdown'}
             >
-              <span className={styles.subtaskProgress}>
-                <span
+              <div className={styles.subtaskHeader}>
+                <span className={styles.subtaskLabel}>TASK BREAKDOWN</span>
+                <span className={styles.progressText}>{completedSubtasks}/{totalSubtasks}</span>
+              </div>
+              <div className={styles.subtaskProgress}>
+                <div
                   className={styles.subtaskBar}
                   style={{ width: `${(completedSubtasks / totalSubtasks) * 100}%` }}
                 />
-              </span>
-              <span className={styles.subtaskLabel}>{completedSubtasks}/{totalSubtasks}</span>
-              <ChevronDown size={12} style={{ transform: showSubtasks ? 'rotate(180deg)' : 'none', transition: '0.2s' }} />
+              </div>
+              <ChevronDown size={14} className={styles.toggleIcon} style={{ transform: showSubtasks ? 'rotate(180deg)' : 'none' }} />
             </button>
             {showSubtasks && (
               <div className={styles.subtaskList}>
                 {task.subtasks.map(s => (
                   <label key={s.id} className={styles.subtaskItem}>
-                    <input
-                      type="checkbox"
-                      checked={s.done}
-                      onChange={() => toggleSubtask(task.id, s.id)}
-                      className={styles.subtaskCheck}
-                    />
+                    <div className={styles.checkWrapper}>
+                      <input
+                        type="checkbox"
+                        checked={s.done}
+                        onChange={() => toggleSubtask(task.id, s.id)}
+                        className={styles.subtaskCheck}
+                      />
+                      <div className={styles.customCheck} />
+                    </div>
                     <span className={`${styles.subtaskText} ${s.done ? styles.subtaskDone : ''}`}>{s.title}</span>
                   </label>
                 ))}
