@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Calendar, GripVertical, Edit2, Trash2, CheckCircle2, Circle, ChevronDown } from 'lucide-react';
+import { Calendar, GripVertical, Edit2, Trash2, CheckCircle2, Circle, ChevronDown, Play, CircleDot } from 'lucide-react';
 import { PriorityBadge, CategoryBadge, TagBadge } from '../ui/Badge';
 import { useTasks } from '../../context/TaskContext';
 import { useToast } from '../../context/ToastContext';
@@ -33,14 +33,27 @@ export default function TaskCard({ task, isDragOverlay = false }) {
   };
 
   const handleToggleComplete = () => {
-    updateTask(task.id, { status: isCompleted ? 'todo' : 'completed' });
-    addToast(isCompleted ? 'Task reopened' : 'Task completed! 🎉', isCompleted ? 'info' : 'success');
+    if (task.status === 'todo') {
+      updateTask(task.id, { status: 'in-progress' });
+      addToast('Task moved to In Progress', 'success');
+    } else if (task.status === 'in-progress') {
+      updateTask(task.id, { status: 'completed' });
+      addToast('Task completed! 🎉', 'success');
+    } else {
+      updateTask(task.id, { status: 'in-progress' });
+      addToast('Task reopened to In Progress', 'info');
+    }
   };
 
   const handleDelete = () => {
     if (!confirmDelete) { setConfirmDelete(true); setTimeout(() => setConfirmDelete(false), 3000); return; }
     deleteTask(task.id);
     addToast('Task deleted', 'info');
+  };
+
+  const handleStartProgress = () => {
+    updateTask(task.id, { status: 'in-progress' });
+    addToast('Task started!', 'success');
   };
 
   return (
@@ -57,12 +70,22 @@ export default function TaskCard({ task, isDragOverlay = false }) {
 
         {/* Header */}
         <div className={styles.header}>
-          <button className={styles.completeBtn} onClick={handleToggleComplete} aria-label={isCompleted ? 'Mark incomplete' : 'Mark complete'}>
-            {isCompleted
-              ? <CheckCircle2 size={18} style={{ color: 'var(--color-success)' }} />
-              : <Circle size={18} style={{ color: 'var(--text-tertiary)' }} />}
+          <button className={styles.completeBtn} onClick={handleToggleComplete} aria-label={isCompleted ? 'Mark incomplete' : 'Advance progress'}>
+            {task.status === 'completed' && <CheckCircle2 size={18} style={{ color: 'var(--color-success)' }} />}
+            {task.status === 'in-progress' && <CircleDot size={18} style={{ color: 'var(--color-warning)' }} />}
+            {task.status === 'todo' && <Circle size={18} style={{ color: 'var(--text-tertiary)' }} />}
           </button>
           <div className={styles.actions}>
+            {task.status === 'todo' && (
+              <button
+                className={`${styles.actionBtn} ${styles.startBtn}`}
+                onClick={handleStartProgress}
+                aria-label="Start progress"
+                title="Move to In Progress"
+              >
+                <Play size={14} />
+              </button>
+            )}
             <button className={styles.actionBtn} onClick={() => setShowEdit(true)} aria-label="Edit task" title="Edit">
               <Edit2 size={14} />
             </button>

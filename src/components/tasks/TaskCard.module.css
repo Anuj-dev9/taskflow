@@ -43,6 +43,7 @@
 }
 .actionBtn:hover { background: var(--bg-hover); color: var(--text-primary); }
 .actionBtn.confirmDelete { color: var(--color-danger); background: var(--color-danger-light); }
+.actionBtn.startBtn:hover { color: var(--color-success); background: var(--color-success-light); }
 
 .dragHandle {
   position: absolute;

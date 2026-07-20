@@ -25,9 +25,11 @@ export default function KanbanColumn({ id, tasks, onAddTask }) {
             {tasks.length}
           </span>
         </div>
-        <button className={styles.addBtn} onClick={() => onAddTask(id)} aria-label={`Add task to ${meta.label}`} title="Add task">
-          <Plus size={16} />
-        </button>
+        {id === 'todo' && (
+          <button className={styles.addBtn} onClick={() => onAddTask(id)} aria-label={`Add task to ${meta.label}`} title="Add task">
+            <Plus size={16} />
+          </button>
+        )}
       </div>
 
       {/* Indicator line */}
@@ -45,9 +47,11 @@ export default function KanbanColumn({ id, tasks, onAddTask }) {
           <div className={styles.empty}>
             <span className={styles.emptyIcon}>{meta.emoji}</span>
             <p>No tasks here</p>
-            <button className={styles.emptyAdd} onClick={() => onAddTask(id)}>
-              <Plus size={14} /> Add task
-            </button>
+            {id === 'todo' && (
+              <button className={styles.emptyAdd} onClick={() => onAddTask(id)}>
+                <Plus size={14} /> Add task
+              </button>
+            )}
           </div>
         )}
       </div>

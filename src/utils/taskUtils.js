@@ -4,9 +4,12 @@ export function formatDate(dateStr) {
   if (!dateStr) return null;
   try {
     const d = parseISO(dateStr);
-    if (isToday(d)) return 'Today';
-    if (isTomorrow(d)) return 'Tomorrow';
-    return format(d, 'MMM d, yyyy');
+    const hasTime = dateStr.includes('T') && !dateStr.endsWith('T00:00:00.000Z');
+    const timeFormat = hasTime ? 'h:mm a' : '';
+    
+    if (isToday(d)) return `Today ${hasTime ? format(d, timeFormat) : ''}`.trim();
+    if (isTomorrow(d)) return `Tomorrow ${hasTime ? format(d, timeFormat) : ''}`.trim();
+    return format(d, hasTime ? 'MMM d, yyyy h:mm a' : 'MMM d, yyyy');
   } catch { return dateStr; }
 }
 

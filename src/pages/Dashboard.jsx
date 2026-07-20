@@ -6,7 +6,6 @@ import { useAuth } from '../context/AuthContext';
 import { getTaskStats, formatDate, isOverdue, sortTasks } from '../utils/taskUtils';
 import { PriorityBadge, StatusBadge } from '../components/ui/Badge';
 import Avatar from '../components/ui/Avatar';
-import TaskForm from '../components/tasks/TaskForm';
 import {
   ResponsiveContainer, AreaChart, Area, XAxis, YAxis,
   Tooltip, RadialBarChart, RadialBar, Legend
@@ -33,7 +32,6 @@ const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 export default function Dashboard() {
   const { tasks, categories } = useTasks();
   const { user } = useAuth();
-  const [showAdd, setShowAdd] = useState(false);
   const stats = getTaskStats(tasks);
   const overdueTasks = tasks.filter(t => isOverdue(t.dueDate) && t.status !== 'completed');
   const recentTasks  = sortTasks(tasks, 'createdAt', 'desc').slice(0, 5);
@@ -74,9 +72,6 @@ export default function Dashboard() {
           <h1 className={styles.greeting}>{greeting}, {user?.name?.split(' ')[0]}! 👋</h1>
           <p className={styles.greetingSub}>Here's what's happening with your tasks today.</p>
         </div>
-        <button className={styles.addBtn} onClick={() => setShowAdd(true)}>
-          <Plus size={16} /> New Task
-        </button>
       </div>
 
       {/* Overdue alert */}
@@ -214,8 +209,6 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-
-      {showAdd && <TaskForm isOpen={showAdd} onClose={() => setShowAdd(false)} />}
     </div>
   );
 }

@@ -8,6 +8,8 @@ import { useNavigate } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import { SEED_CATEGORIES } from '../data/seedData';
 import styles from './Settings.module.css';
+import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 function ToggleSwitch({ checked, onChange, id }) {
   return (
@@ -73,12 +75,36 @@ export default function Settings() {
   };
 
   const handleExport = () => {
-    const data = { tasks, categories, exportedAt: new Date().toISOString() };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'taskflow-export.json'; a.click();
-    URL.revokeObjectURL(url);
-    addToast('Data exported!', 'success');
+    const doc = new jsPDF();
+    
+    doc.setFontSize(18);
+    doc.text('TaskFlow Export', 14, 22);
+    
+    doc.setFontSize(11);
+    doc.text(`Exported at: ${new Date().toLocaleString()}`, 14, 30);
+    doc.text(`Total Tasks: ${tasks.length}`, 14, 36);
+
+    const tableData = tasks.map(t => {
+      const cat = categories.find(c => c.id === t.categoryId)?.name || 'None';
+      return [
+        t.title,
+        cat,
+        t.status,
+        t.priority,
+        t.dueDate ? new Date(t.dueDate).toLocaleDateString() : 'N/A'
+      ];
+    });
+
+    autoTable(doc, {
+      startY: 44,
+      head: [['Title', 'Category', 'Status', 'Priority', 'Due Date']],
+      body: tableData,
+      theme: 'striped',
+      headStyles: { fillColor: [108, 99, 255] }
+    });
+
+    doc.save('taskflow-export.pdf');
+    addToast('Tasks exported as PDF!', 'success');
   };
 
   const ICONS = ['📁','💼','🎯','🔬','📣','💡','🛠','🎨','📚','⚡','🌟','🔥'];
@@ -171,7 +197,7 @@ export default function Settings() {
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Data</h2>
         <div className={styles.card}>
-          <SettingRow label="Export Data" sub="Download all your tasks as JSON">
+          <SettingRow label="Export Data" sub="Download all your tasks as PDF">
             <Button variant="secondary" size="sm" onClick={handleExport}>
               <Download size={14} /> Export
             </Button>

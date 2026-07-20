@@ -7,7 +7,7 @@ import { useTasks } from '../../context/TaskContext';
 import Avatar from '../ui/Avatar';
 import styles from './Topbar.module.css';
 
-export default function Topbar({ onMobileMenuToggle, mobileMenuOpen, onAddTask }) {
+export default function Topbar({ onMobileMenuToggle, mobileMenuOpen }) {
   const { theme, toggleTheme } = useTheme();
   const { user } = useAuth();
   const { tasks } = useTasks();
@@ -87,12 +87,6 @@ export default function Topbar({ onMobileMenuToggle, mobileMenuOpen, onAddTask }
       </div>
 
       <div className={styles.actions}>
-        {/* Add Task */}
-        <button className={styles.addBtn} onClick={onAddTask} aria-label="Add new task">
-          <Plus size={16} />
-          <span>New Task</span>
-        </button>
-
         {/* Theme toggle */}
         <button className={styles.iconBtn} onClick={toggleTheme} aria-label="Toggle theme" title={theme === 'dark' ? 'Switch to light' : 'Switch to dark'}>
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}

@@ -4,7 +4,6 @@ import { format, parse, startOfWeek, getDay } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { useTasks } from '../context/TaskContext';
-import TaskForm from '../components/tasks/TaskForm';
 import Modal from '../components/ui/Modal';
 import { PriorityBadge, StatusBadge, CategoryBadge } from '../components/ui/Badge';
 import { formatDate } from '../utils/taskUtils';
@@ -22,19 +21,22 @@ const PRIORITY_EVENT_COLORS = {
 export default function CalendarPage() {
   const { tasks, categories } = useTasks();
   const [selectedTask, setSelectedTask] = useState(null);
-  const [showEdit, setShowEdit] = useState(false);
 
   const events = useMemo(() =>
     tasks
       .filter(t => t.dueDate)
-      .map(t => ({
-        id: t.id,
-        title: t.title,
-        start: new Date(t.dueDate),
-        end: new Date(t.dueDate),
-        allDay: true,
-        resource: t,
-      })),
+      .map(t => {
+        const start = new Date(t.dueDate);
+        const end = new Date(start.getTime() + 60 * 60 * 1000); // 1 hour duration
+        return {
+          id: t.id,
+          title: t.title,
+          start,
+          end,
+          allDay: false,
+          resource: t,
+        };
+      }),
     [tasks]
   );
 
@@ -106,10 +108,6 @@ export default function CalendarPage() {
                 style={{ padding: '8px 16px', background: 'none', border: '1px solid var(--border-color)', borderRadius: 8, cursor: 'pointer', color: 'var(--text-secondary)', fontFamily: 'var(--font-sans)' }}
                 onClick={() => setSelectedTask(null)}
               >Close</button>
-              <button
-                style={{ padding: '8px 16px', background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 8, cursor: 'pointer', fontFamily: 'var(--font-sans)', fontWeight: 600 }}
-                onClick={() => { setShowEdit(true); }}
-              >Edit Task</button>
             </>
           }
         >
@@ -133,14 +131,6 @@ export default function CalendarPage() {
             )}
           </div>
         </Modal>
-      )}
-
-      {showEdit && selectedTask && (
-        <TaskForm
-          isOpen={showEdit}
-          onClose={() => { setShowEdit(false); setSelectedTask(null); }}
-          task={selectedTask}
-        />
       )}
     </div>
   );

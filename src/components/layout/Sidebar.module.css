@@ -8,7 +8,6 @@
   flex-direction: column;
   z-index: var(--z-sidebar);
   transition: width var(--transition-base);
-  overflow: hidden;
 }
 .sidebar.collapsed { width: var(--sidebar-collapsed); }
 

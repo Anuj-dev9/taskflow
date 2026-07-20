@@ -23,7 +23,8 @@ export default function TaskForm({ isOpen, onClose, task = null }) {
     const base = { ...DEFAULT, ...(task || {}) };
     return {
       ...base,
-      dueDate: base.dueDate ? base.dueDate.slice(0, 10) : '',
+      status: isEdit ? base.status : 'todo',
+      dueDate: base.dueDate ? base.dueDate.slice(0, 16) : '',
       tags: Array.isArray(base.tags) ? base.tags.join(', ') : '',
       subtasks: base.subtasks || [],
     };
@@ -99,20 +100,11 @@ export default function TaskForm({ isOpen, onClose, task = null }) {
 
         <div className={styles.row}>
           <div className={styles.field}>
-            <label className={styles.label}>Status</label>
-            <select className={styles.select} value={form.status} onChange={set('status')}>
-              {STATUSES.map(s => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
-            </select>
-          </div>
-          <div className={styles.field}>
             <label className={styles.label}>Priority</label>
             <select className={styles.select} value={form.priority} onChange={set('priority')}>
               {PRIORITIES.map(p => <option key={p} value={p}>{PRIORITY_LABELS[p]}</option>)}
             </select>
           </div>
-        </div>
-
-        <div className={styles.row}>
           <div className={styles.field}>
             <label className={styles.label}>Category</label>
             <select className={styles.select} value={form.categoryId} onChange={set('categoryId')}>
@@ -120,16 +112,20 @@ export default function TaskForm({ isOpen, onClose, task = null }) {
               {categories.map(c => <option key={c.id} value={c.id}>{c.icon} {c.name}</option>)}
             </select>
           </div>
+        </div>
+
+        <div className={styles.row}>
           <div className={styles.field}>
             <label className={styles.label}>Due Date</label>
             <input
-              type="date"
+              type="datetime-local"
               className={styles.select}
               value={form.dueDate}
               onChange={set('dueDate')}
-              min={new Date().toISOString().slice(0, 10)}
+              min={new Date().toISOString().slice(0, 16)}
             />
           </div>
+          <div className={styles.field}></div>
         </div>
 
         <Input
