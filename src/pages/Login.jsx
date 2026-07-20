@@ -7,7 +7,7 @@ import Input from '../components/ui/Input';
 import styles from './Auth.module.css';
 
 export default function Login() {
-  const { login, loading, error, clearError } = useAuth();
+  const { login, signup, loading, error, clearError } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -66,7 +66,6 @@ export default function Login() {
             <Input
               label="Email address"
               type="email"
-              placeholder="you@example.com"
               value={email}
               onChange={e => setEmail(e.target.value)}
               error={formError.email}
@@ -76,7 +75,6 @@ export default function Login() {
             <Input
               label="Password"
               type={showPw ? 'text' : 'password'}
-              placeholder="Your password"
               value={password}
               onChange={e => setPassword(e.target.value)}
               error={formError.password}
@@ -99,12 +97,14 @@ export default function Login() {
             variant="secondary" fullWidth
             onClick={async () => {
               // Pre-fill demo credentials
-              const ok = await login('demo@taskflow.app', 'demo1234');
+              let ok = await login('demo@taskflow.app', 'demo1234');
               if (!ok) {
                 // Register demo user first
-                const { signup } = useAuth;
+                ok = await signup('Demo User', 'demo@taskflow.app', 'demo1234');
               }
-              navigate('/dashboard');
+              if (ok) {
+                navigate('/dashboard');
+              }
             }}
           >
             Continue as Demo User

@@ -70,7 +70,6 @@ export default function Signup() {
             <Input
               label="Full name"
               type="text"
-              placeholder="Alex Johnson"
               value={form.name}
               onChange={set('name')}
               error={formError.name}
@@ -80,7 +79,6 @@ export default function Signup() {
             <Input
               label="Email address"
               type="email"
-              placeholder="you@example.com"
               value={form.email}
               onChange={set('email')}
               error={formError.email}
@@ -90,7 +88,6 @@ export default function Signup() {
             <Input
               label="Password"
               type={showPw ? 'text' : 'password'}
-              placeholder="At least 6 characters"
               value={form.password}
               onChange={set('password')}
               error={formError.password}
@@ -105,7 +102,6 @@ export default function Signup() {
             <Input
               label="Confirm password"
               type={showPw ? 'text' : 'password'}
-              placeholder="Repeat your password"
               value={form.confirm}
               onChange={set('confirm')}
               error={formError.confirm}
